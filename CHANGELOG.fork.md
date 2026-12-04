@@ -6,13 +6,13 @@
 - 上游的发布说明在 [CHANGELOG.md](CHANGELOG.md)，合并上游时原样保留、不做改动。
 - 本文件只记录 fork 自己发布的版本，最新的在最上面；每次发布在这里补一节 `## <版本>`。
 
-## 0.5.12
+## 0.5.13
 
-本版合并了上游 0.6.0–0.6.2 的全部内容，版本号仍按本仓库自己的节奏走。（0.5.11 的构建因发布流水线读不到更新说明而失败、没有制品，内容并入本版。）
+本版合并了上游 0.6.0–0.6.2 的全部内容，版本号仍按本仓库自己的节奏走。（0.5.11、0.5.12 两次构建都没产出制品：一次是发布流水线读不到更新说明，一次是 macOS 缺签名凭据；内容都并入本版。）
 
 - **多了三个可读的数据源。** Cindy 把每条消息的用量记在 SQLite 里（含 WAL），现在会读出来；Qoder 的会话日志国内版与国际版 CLI 都会读，流式片段按消息 id 合并，子代理算在派发它的会话下；Antigravity 存在 T3 Code 下的 ACP 会话也会被算进来。
 - **Antigravity 的 Gemini 配额进入仪表盘。** 计划卡片读取 5 小时窗口与每周窗口，来源是本机 `agy` 的 `/usage` 命令，不再调用 Google 的内部配额接口，也读不到、不改写你存的登录；代价是这台机器上需要装 `agy` 并登录，只有桌面版时不再显示这张卡。
-- **macOS 构建开始签名并公证。** DMG 由 Developer ID 签名、经 Apple 公证，打开时不需要再右键 → 打开或手动清 quarantine。发布工作流因此需要 `MACOS_CERTIFICATE` 等 secrets，缺了会直接失败，步骤见 `docs/SIGNING.md`。
+- **macOS 仍然是 ad-hoc 签名。** 没有配置签名凭据时，发布流水线跳过签名与公证并给出警告，DMG 首次打开需要右键 → 打开（或 `xattr -dr com.apple.quarantine`）。想改成签名 + 公证：按 `docs/SIGNING.md` 配好 secrets，再把 `macos.signingIdentity` 和 `macos.notarize` 写回 `mygo.json`，工作流检测到凭据就会走签名路径。
 - **安装方式补充了 Homebrew cask 说明。** 那个 cask 装的是上游版本；本 fork 的构建仍从本仓库 Releases 下载。
 - **CI 每次推送各跑各的。** 并发分组带上提交 SHA，连续推送不会再顶掉上一次的运行；依赖更新也不再等 Dependabot 冷却。
 

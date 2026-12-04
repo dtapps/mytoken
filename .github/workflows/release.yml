@@ -16,9 +16,13 @@
 # notes come from the version's section in CHANGELOG.md.
 #
 # macOS builds are signed with the Developer ID named in mygo.json and
-# notarized, so this workflow needs the secrets below; the macOS job fails
-# early when one is missing. docs/SIGNING.md walks through creating them
-# (`scripts/macos-signing export-p12` writes the p12 for MACOS_CERTIFICATE).
+# notarized when the secrets below are set. Without them the build falls back
+# to ad-hoc signing and skips notarization, with a warning: the disk image then
+# needs right-click -> Open on first launch. docs/SIGNING.md walks through
+# creating the secrets (`scripts/macos-signing export-p12` writes the p12 for
+# MACOS_CERTIFICATE); to use them, also name your identity in
+# `macos.signingIdentity` (and the `mytoken-notary` profile in
+# `macos.notarize`) in mygo.json.
 # The Windows installer is still unsigned.
 #
 #   secrets.MACOS_CERTIFICATE           base64 .p12 signing certificate
@@ -121,9 +125,10 @@ jobs:
             done
           fi
           if [ -n "$missing" ]; then
-            echo "::error::macOS builds are signed and notarized; missing secrets:$missing"
-            echo "See docs/SIGNING.md for how to create them."
-            exit 1
+            echo "::warning::macOS signing and notarization skipped; missing secrets:$missing"
+            echo "The disk image is ad-hoc signed, so the first launch needs right-click -> Open."
+            echo "See docs/SIGNING.md for the signing secrets."
+            exit 0
           fi
           keychain="$RUNNER_TEMP/mytoken-signing.keychain-db"
           password="$(uuidgen)"
@@ -153,7 +158,15 @@ jobs:
             --keychain "$HOME/Library/Keychains/login.keychain-db"
           rm -f "$RUNNER_TEMP/AuthKey.p8"
       - name: Build
-        run: go tool mygo build -platform "${{ matrix.platform }}"
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+        run: |
+          if [ "${{ matrix.name }}" = 'macOS' ] && [ -z "${MACOS_CERTIFICATE:-}" ]; then
+            echo "::warning::macOS signing and notarization skipped: the signing secrets are not set. The disk image is ad-hoc signed, so the first launch needs right-click -> Open."
+            go tool mygo build -platform "${{ matrix.platform }}" -sign - -skip-notarize
+          else
+            go tool mygo build -platform "${{ matrix.platform }}"
+          fi
       - name: Remove the signing keychain
         if: always() && matrix.name == 'macOS'
         run: security delete-keychain "$RUNNER_TEMP/mytoken-signing.keychain-db" 2>/dev/null || true
