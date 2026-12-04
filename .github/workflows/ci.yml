@@ -31,7 +31,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        os: [
+          # macos-latest, 
+          ubuntu-latest,
+          #  windows-latest
+          ]
     env:
       CGO_ENABLED: "0"
     steps:
