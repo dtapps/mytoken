@@ -40,6 +40,7 @@ var installHints = map[model.Harness]installHint{
 	model.WorkBuddy:     {"", "https://www.codebuddy.cn/work"},
 	model.CodeBuddy:     {"npm install -g @tencent-ai/codebuddy-code", "https://www.codebuddy.ai"},
 	model.CodeBuddyCN:   {"", "https://www.codebuddy.cn"},
+	model.Cindy:         {"", "https://cindy.app"},
 	model.Hermes:        {"curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash", "https://hermes-agent.nousresearch.com/"},
 	model.Amp:           {"curl -fsSL https://ampcode.com/install.sh | bash", "https://ampcode.com"},
 	model.Kiro:          {"curl -fsSL https://cli.kiro.dev/install | bash", "https://kiro.dev"},
@@ -52,6 +53,7 @@ var installHints = map[model.Harness]installHint{
 	model.MiMoCode:      {"curl -fsSL https://mimo.xiaomi.com/install | bash", "https://github.com/XiaomiMiMo/MiMo-Code"},
 	model.StepCode:      {"curl -fsSL https://static-openapi.stepfun.com/stepcode/install.sh | bash", "https://www.stepfun.com/stepcode"},
 	model.Trae:          {"", "https://www.trae.ai/"},
+	model.Qoder:         {"curl -fsSL https://qoder.com/install | bash", "https://qoder.com"},
 }
 
 // installCard lists the tools not found on this machine, each with how to

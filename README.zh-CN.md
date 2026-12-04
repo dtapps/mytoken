@@ -4,7 +4,7 @@
 
 <h1 align="center">MyToken!!!!!</h1>
 
-<p align="center"><b>本项目是 <a href="https://github.com/nerv-base/mytoken">nerv-base/mytoken</a> 的 fork。</b>这里的发行版由 <code>dev</code> 分支构建，先于上游 PR 提供 CodeBuddy CN 支持。</p>
+<p align="center"><b>本项目是 <a href="https://github.com/nerv-base/mytoken">nerv-base/mytoken</a> 的 fork。</b>这里的发行版由 <code>dev</code> 分支构建。</p>
 
 <p align="center">
   <a href="https://github.com/dtapps/mytoken/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/dtapps/mytoken?style=flat-square&color=5AA9D6&label=release"></a>
@@ -26,16 +26,16 @@
 API 价格给每次请求算出等价费用，展示今日与本月花费、套餐额度和正在进行的会话 —— 在原生桌面应用、菜单栏面板
 或命令行里都能看。一切都在你自己的机器上完成。
 
-- **一个窗口里看三十三个 harness** —— Claude Code、Codex CLI、DSH、pi、Gemini CLI、opencode、Crush、
-  Cline、Roo Code、Kilo Code、Claude Desktop、WorkBuddy、CodeBuddy、CodeBuddy CN、Hermes、Qwen Code、Kimi、
-  OpenClaude、Grok、OpenClaw、Droid、Goose、Forge、Amp、Kiro、Zed、Antigravity、Codebuff、Mux、
-  ZCode、MiniMax Code、MiMo Code、Step Code 与 Trae。
+- **一个窗口里看三十六个 harness** —— Claude Code、Codex CLI、DSH、pi、Gemini CLI、opencode、Crush、
+  Cline、Roo Code、Kilo Code、Claude Desktop、WorkBuddy、CodeBuddy、CodeBuddy CN、Cindy、Hermes、
+  Qwen Code、Kimi、OpenClaude、Grok、OpenClaw、Droid、Goose、Forge、Amp、Kiro、Zed、Antigravity、
+  Codebuff、Mux、ZCode、MiniMax Code、MiMo Code、Step Code、Qoder 与 Trae。
 - **会话 × 供应商 × 模型** —— 五类 token 分开统计（input、output、cache read、cache write、
   reasoning），同时给出缓存命中率、按项目 / 按天的拆分，以及子代理树。
 - **API 等价费用** —— 优先用 models.dev 的价格、LiteLLM 兜底，界面明确标注这是“按官方 API 价”的等价费用。
   套餐、网关或议价不同时，可以按模型自定义单价；不叠加供应商倍率，也不推断折扣。
 - **花费优先** —— 今日花费大字显示，本月累计带月末预测，每日花费按工具堆叠，排行按花费。
-- **套餐额度** —— Codex、Claude、Cursor、Copilot、GLM、Trae、WorkBuddy、Qoder、ZCode 以及 DeepSeek API 余额，
+- **套餐额度** —— Codex、Claude、Cursor、Copilot、Antigravity、GLM、Trae、WorkBuddy、Qoder、ZCode 以及 DeepSeek API 余额，
   自动检测并向各服务商请求。用量窗口显示已用比例和重置时间；积分余额显示剩余和还能用多少天。
 - **正在进行** —— 当前运行中的会话：已花费、每小时花费、缓存命中率和估算的输出速度。
 - **菜单栏** —— 图标旁显示今日花费（也可选每小时花费、缓存命中率、额度）；面板显示今日、正在进行的会话和
@@ -61,12 +61,24 @@ API 价格给每次请求算出等价费用，展示今日与本月花费、套�
 
 ## 安装
 
+### macOS（Homebrew）
+
+```sh
+brew tap nerv-base/tap
+brew trust --cask nerv-base/tap/mytoken
+brew install --cask mytoken
+```
+
+把 **MyToken!!!!!** 安装到 *应用程序*，并把 `mytoken` 命令链接到 Homebrew 的 `bin`。
+用 `brew upgrade --cask mytoken` 升级；应用本身也会检查更新。Cask 维护在
+[nerv-base/homebrew-tap](https://github.com/nerv-base/homebrew-tap)。如果已经通过磁盘映像
+安装过，在 `brew install --cask` 后加 `--adopt`，让 Homebrew 接管现有应用，而不是因已存在而停止。
+
 ### macOS（磁盘映像）
 
 从 [Releases](https://github.com/dtapps/mytoken/releases) 下载 `mytoken-<版本>-darwin-universal.dmg`，打开后把
-**MyToken!!!!!** 拖进 *应用程序*。这个 bundle 是 ad-hoc 签名、未公证的，所以第一次启动需要右键 → *打开*
-（或者执行 `xattr -dr com.apple.quarantine /Applications/mytoken.app`）。应用文件名是 `mytoken.app`，
-Finder 和菜单栏显示 `MyToken!!!!!`。
+**MyToken!!!!!** 拖进 *应用程序*。这个 bundle 使用 Developer ID 签名并通过 Apple 公证，可以直接打开。
+应用文件名是 `mytoken.app`，Finder 和菜单栏显示 `MyToken!!!!!`。
 
 ### Windows（安装包）
 
@@ -116,6 +128,7 @@ MyToken!!!!! 读取每个工具本来就保留的日志，只读、不回写：�
 | Codex CLI | `codex` | ChatGPT |
 | DSH — DeepSeek Harness | `dsh` | DeepSeek 余额 |
 | pi / OMP / OMO-senpi | `pi` | — |
+| Qoder | `qoder` | Qoder |
 | Gemini CLI | `gemini` | — |
 | opencode | `opencode` | — |
 | Crush | `crush` | — |
@@ -126,6 +139,7 @@ MyToken!!!!! 读取每个工具本来就保留的日志，只读、不回写：�
 | WorkBuddy | `workbuddy` | WorkBuddy |
 | CodeBuddy | `codebuddy` | — |
 | CodeBuddy CN | `codebuddy-cn` | — |
+| Cindy | `cindy` | — |
 | Hermes | `hermes` | — |
 | Qwen Code | `qwen` | — |
 | Kimi / Kimi Code | `kimi` | — |
@@ -138,7 +152,7 @@ MyToken!!!!! 读取每个工具本来就保留的日志，只读、不回写：�
 | Amp | `amp` | — |
 | Kiro | `kiro` | — |
 | Zed | `zed` | — |
-| Antigravity | `antigravity` | — |
+| Antigravity | `antigravity` | Antigravity（Gemini） |
 | Codebuff | `codebuff` | — |
 | Mux | `mux` | — |
 | ZCode | `zcode` | — |
@@ -147,8 +161,9 @@ MyToken!!!!! 读取每个工具本来就保留的日志，只读、不回写：�
 | Step Code | `step-code` | — |
 | Trae | `trae` | 需要数据库密钥，见[加密数据库](#加密数据库) |
 
-Cursor、GitHub Copilot、GLM 和 Qoder 只有额度来源，没有会话日志读取器：它们的本地格式不记录可用的
-token（Cursor 每条消息的 `tokenCount` 恒为 0，Qoder 只有 credits）。见[套餐额度](#套餐额度)。
+Cursor、GitHub Copilot 和 GLM 只有额度来源，没有会话日志读取器：它们的本地格式不记录可用的
+token（Cursor 每条消息的 `tokenCount` 恒为 0）。Qoder 有会话日志读取器：套餐计费记录只有 credits，
+因此 MyToken 从会话日志估算 token，并把 credits 保留为原生积分账单。见[套餐额度](#套餐额度)。
 
 ### 加密数据库
 
@@ -190,6 +205,7 @@ mytoken key trae --clear            # 清除
 | WorkBuddy | `workbuddy` | `$WORKBUDDY_HOME/projects`（默认 `~/.workbuddy/projects`） |
 | CodeBuddy | `codebuddy` | `$CODEBUDDY_HOME/projects`（默认 `~/.codebuddy/projects`） |
 | CodeBuddy CN | `codebuddy-cn` | 桌面版日志（macOS：`~/Library/Application Support/CodeBuddy CN/logs`、`…/CodeBuddyExtension/Logs/{CodeBuddyIDE,VSCode}`；Windows：`%APPDATA%\CodeBuddy CN\logs`、`%LOCALAPPDATA%\CodeBuddyExtension\Logs`；Linux：`$XDG_CONFIG_HOME`、`$XDG_DATA_HOME` 下同名目录）加 CLI 会话 `$CODEBUDDYCN_HOME/projects`（默认 `~/.codebuddycn/projects`） |
+| Cindy | `cindy` | 系统应用数据目录下的 `Cindy/cindy-*.db`（macOS：`~/Library/Application Support`，Windows：`%APPDATA%`，Linux：`${XDG_CONFIG_HOME:-~/.config}`），SQLite |
 | Hermes | `hermes` | `$HERMES_HOME`（默认 `~/.hermes`），SQLite |
 | Qwen Code | `qwen` | `$QWEN_DATA_DIR/projects`（默认 `~/.qwen/projects`） |
 | Kimi / Kimi Code | `kimi` | 旧版 `$KIMI_SHARE_DIR/sessions`（`~/.kimi/sessions`）加 `$KIMI_CODE_HOME/sessions`（`~/.kimi-code/sessions`） |
@@ -202,7 +218,7 @@ mytoken key trae --clear            # 清除
 | Amp | `amp` | `$AMP_DATA_DIR`（逗号分隔），否则 `~/.local/share/amp` |
 | Kiro | `kiro` | `$KIRO_HOME`（默认 `~/.kiro`），以及平台 Kiro 的 `globalStorage` agent 目录 |
 | Zed | `zed` | `…/Zed/threads/threads.db`（macOS：`~/Library/Application Support`，Windows：`%LOCALAPPDATA%`，Linux：`~/.local/share/zed`），SQLite |
-| Antigravity | `antigravity` | `$GEMINI_CLI_HOME/antigravity{,-cli,-ide}/conversations` 及对应的 `implicit` 目录（默认 `~/.gemini`），只读 `*.db` |
+| Antigravity | `antigravity` | `$GEMINI_CLI_HOME/antigravity{,-cli,-ide}/conversations` 及对应的 `implicit` 目录、`$GEMINI_CLI_HOME/antigravity-acp/conversations`，以及 T3 Code 的 `$T3CODE_HOME/{userdata,dev}/providers/antigravity/*/antigravity-acp/conversations`（默认 `~/.t3`）；只读 `*.db` |
 | Codebuff | `codebuff` | `$CODEBUFF_DATA_DIR`，否则 `~/.config/manicode`、`~/.config/manicode-dev`、`~/.config/manicode-staging` |
 | Mux | `mux` | `$CODEBURN_MUX_DIR` 或 `$MUX_ROOT`，否则 `~/.mux`、`~/.mux-dev`、`~/.cmux` |
 | ZCode | `zcode` | `$MYTOKEN_ZCODE_DIRS`，否则 `~/.zcode/cli/db/db.sqlite`，只读 SQLite |
@@ -227,6 +243,7 @@ Linux 为 `~/.config/<editor>/User/globalStorage`（或 `$XDG_CONFIG_HOME/…`�
 | `PI_HOME`、`MYTOKEN_PI_DIRS` | pi 数据目录，或显式的 pi 兼容会话目录（路径列表） |
 | `PI_CODING_AGENT_DIR`、`OMP_PROFILE`、`PI_PROFILE`、`PI_CONFIG_DIR` | `pi` 读取器复用的 OMP agent / profile 目录 |
 | `OMO_CODING_AGENT_DIR`、`SENPI_CODING_AGENT_DIR` | `pi` 读取器复用的 OMO/senpi agent 目录 |
+| `QODERCN_CONFIG_DIR`、`QODER_CONFIG_DIR`、`MYTOKEN_QODER_DIRS` | Qoder 配置目录，或显式会话目录（路径列表） |
 | `GEMINI_CLI_HOME`、`MYTOKEN_GEMINI_DIRS` | Gemini CLI 数据目录，或显式目录（路径列表） |
 | `OPENCODE_DATA_HOME`、`MYTOKEN_OPENCODE_DIRS` | opencode 数据目录，或显式目录（路径列表） |
 | `CRUSH_GLOBAL_DATA`、`MYTOKEN_CRUSH_DIRS` | Crush 数据目录，或显式目录（路径列表） |
@@ -235,6 +252,7 @@ Linux 为 `~/.config/<editor>/User/globalStorage`（或 `$XDG_CONFIG_HOME/…`�
 | `MYTOKEN_CLAUDEDESKTOP_DIRS` | 显式的 Claude Desktop 会话目录（路径列表） |
 | `WORKBUDDY_HOME`、`CODEBUDDY_HOME` | WorkBuddy / CodeBuddy 主目录 |
 | `CODEBUDDYCN_HOME`、`CODEBUDDY_CN_HOME` | CodeBuddy 国内版主目录，替代 `~/.codebuddycn` |
+| `MYTOKEN_CINDY_DIRS`、`CINDY_HOST_DATA_DIR` | 显式的 Cindy 数据根目录，或 host 数据目录 |
 | `HERMES_HOME` | Hermes 主目录，替代 `~/.hermes` |
 | `QWEN_DATA_DIR`、`MYTOKEN_QWEN_DIRS` | Qwen Code 数据目录，或显式目录（路径列表） |
 | `KIMI_SHARE_DIR`、`KIMI_CODE_HOME`、`MYTOKEN_KIMI_DIRS` | Kimi / Kimi Code 数据目录，或显式目录（路径列表） |
@@ -247,7 +265,7 @@ Linux 为 `~/.config/<editor>/User/globalStorage`（或 `$XDG_CONFIG_HOME/…`�
 | `AMP_DATA_DIR`、`MYTOKEN_AMP_DIRS` | Amp 数据目录（逗号分隔），或显式目录（路径列表） |
 | `KIRO_HOME`、`MYTOKEN_KIRO_DIRS` | Kiro 主目录，或显式目录（路径列表） |
 | `MYTOKEN_ZED_DIRS` | 显式的 Zed threads 目录（路径列表） |
-| `MYTOKEN_ANTIGRAVITY_DIRS` | 显式的 Antigravity 会话目录（路径列表） |
+| `T3CODE_HOME`、`MYTOKEN_ANTIGRAVITY_DIRS` | T3 Code 数据目录，或显式的 Antigravity 会话目录（路径列表） |
 | `CODEBUFF_DATA_DIR`、`MYTOKEN_CODEBUFF_DIRS` | Codebuff 数据目录，或显式目录（路径列表） |
 | `CODEBURN_MUX_DIR`、`MUX_ROOT`、`MYTOKEN_MUX_DIRS` | Mux 数据目录，或显式目录（路径列表） |
 | `MYTOKEN_ZCODE_DIRS` | 显式的 ZCode 数据库文件或所在目录（路径列表） |
@@ -272,6 +290,7 @@ Linux 为 `~/.config/<editor>/User/globalStorage`（或 `$XDG_CONFIG_HOME/…`�
 | Claude | Claude 套餐的用量窗口，来自 Claude Code 的登录 |
 | Cursor | Cursor 套餐用量，来自 Cursor 应用登录 |
 | GitHub Copilot | Copilot 用量，来自 Copilot 登录 |
+| Antigravity | Gemini 套餐用量窗口，来自 agy CLI 自身的 `/usage` 命令 |
 | GLM | Z.ai / BigModel Coding Plan 限额，来自 `Z_AI_API_KEY` 或 `BIGMODEL_API_KEY` |
 | Trae（CN / Global） | Trae 套餐用量，来自应用登录 |
 | WorkBuddy | WorkBuddy 套餐用量，来自应用登录 |

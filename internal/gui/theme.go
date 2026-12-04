@@ -174,6 +174,8 @@ func harnessColor(h model.Harness) ui.Color {
 	case model.CodeBuddyCN:
 		// The mainland build keeps the same mark, shifted to its own blue.
 		return ui.Hex("#6C8EF5")
+	case model.Cindy:
+		return ui.Hex("#E2685F")
 	case model.Hermes:
 		return ui.Hex("#C9B16A")
 	case model.Amp:
@@ -199,6 +201,9 @@ func harnessColor(h model.Harness) ui.Color {
 	case model.Trae:
 		// Trae's own mark is a black tile; the color is the red it accents with.
 		return ui.Hex("#E2564A")
+	case model.Qoder:
+		// Qoder's mark is green.
+		return ui.Hex("#2ADB5C")
 	}
 	return ui.Hex("#9297A3")
 }
@@ -228,11 +233,13 @@ func loadBrand(name string) *ui.SVG {
 // quotaHarness maps quota accounts that belong to a tracked tool to it, so
 // they wear the tool's badge.
 var quotaHarness = map[string]model.Harness{
-	"codex":     model.Codex,
-	"workbuddy": model.WorkBuddy,
-	"codebuddy": model.CodeBuddy,
-	"kimi":      model.Kimi,
-	"deepseek":  model.DSH,
+	"codex":       model.Codex,
+	"workbuddy":   model.WorkBuddy,
+	"codebuddy":   model.CodeBuddy,
+	"kimi":        model.Kimi,
+	"deepseek":    model.DSH,
+	"qoder":       model.Qoder,
+	"antigravity": model.Antigravity,
 }
 
 // quotaIcons are the marks of quota accounts without a tracked tool.
@@ -261,6 +268,7 @@ var harnessIcons = func() map[model.Harness]brandMark {
 		model.ClaudeDesktop: {load("claude-color"), true, false},
 		model.CodeBuddy:     {load("codebuddy-color"), true, true},
 		model.CodeBuddyCN:   {load("codebuddy-color"), true, true},
+		model.Cindy:         {load("cindy"), false, false},
 		model.Hermes:        {load("hermesagent"), false, false},
 		model.Qwen:          {load("qwen-color"), true, false},
 		model.Kimi:          {load("kimi-color"), true, false},
@@ -281,6 +289,7 @@ var harnessIcons = func() map[model.Harness]brandMark {
 		model.MiMoCode:      {load("xiaomimimo"), false, false},
 		model.StepCode:      {load("stepfun-color"), true, false},
 		model.Trae:          {load("trae-color"), true, false},
+		model.Qoder:         {load("qoder-color"), true, false},
 	}
 }()
 

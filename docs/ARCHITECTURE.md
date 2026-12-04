@@ -8,7 +8,7 @@ The data layer is deliberately small and linear:
 
 ```mermaid
 flowchart LR
-    logs["Tool logs<br/>JSONL · JSON · zstd · SQLite"] --> parsers["internal/harness<br/>33 readers · Discover · Parse"]
+    logs["Tool logs<br/>JSONL · JSON · zstd · SQLite"] --> parsers["internal/harness<br/>36 readers · Discover · Parse"]
     parsers --> scanner["internal/scan<br/>full · quick · watched · poll"]
     pricing["internal/pricing<br/>models.dev · LiteLLM · custom"] --> scanner
     scanner --> store[("internal/store<br/>mytoken.db (SQLite)")]
@@ -360,12 +360,15 @@ type Provider interface {
   exponentially (1 → 30 minutes, honoring `Retry-After` up to an hour). Only the last good
   snapshot and the status are persisted, under `quota.plan.<id>`; `Offline` reads the cache
   without fetching.
-- `internal/quota/providers/providers.go` wires Codex, Claude Code, Cursor, GitHub Copilot, GLM,
-  DeepSeek, Trae (CN and Global), WorkBuddy (and its AI variant), Qoder and ZCode. Codex reads its
-  existing `$CODEX_HOME/auth.json` (default `~/.codex`) and calls the ChatGPT backend usage endpoint;
-  DeepSeek reads its Harness credential or `DEEPSEEK_API_KEY` and calls the balance endpoint. ZCode
-  unseals the token the ZCode app stores in `~/.zcode/v2/credentials.json` and calls the ZCode
-  gateway's plan-balance endpoint. No provider refreshes or rewrites a stored login.
+- `internal/quota/providers/providers.go` wires Codex, Claude Code, Cursor, GitHub Copilot,
+  Antigravity, GLM, DeepSeek, Trae (CN and Global), WorkBuddy (and its AI variant), Qoder and ZCode.
+  Codex reads its existing `$CODEX_HOME/auth.json` (default `~/.codex`) and calls the ChatGPT
+  backend usage endpoint; DeepSeek reads its Harness credential or `DEEPSEEK_API_KEY` and calls the
+  balance endpoint. ZCode unseals the token the ZCode app stores in `~/.zcode/v2/credentials.json`
+  and calls the ZCode gateway's plan-balance endpoint. Antigravity runs the agy CLI's read-only
+  `/usage` slash command. It never calls Cloud Code's internal quota endpoint or reads the OAuth
+  token: Google has warned that those calls can get an account flagged. No provider refreshes or
+  rewrites a stored login.
 - The UI only shows a quota card for a provider whose credential was detected. There is no
   separate consent step, and no credential is copied into the index.
 
@@ -422,7 +425,7 @@ performance rescan against the normal app data directory; copy the index to a te
 
 ## Harness coverage status
 
-Each of the 33 registered parsers has a conformance fixture. Passing synthetic conformance is
+Each of the 36 registered parsers has a conformance fixture. Passing synthetic conformance is
 **not** the same as validation against real logs:
 
 - **Protocol-validated against upstream plus synthetic fixtures, without a committed anonymized
@@ -430,16 +433,23 @@ Each of the 33 registered parsers has a conformance fixture. Passing synthetic c
   compatibility paths.
 - **Conformance-only (no real-world fixture yet):** Amp, Kiro, Zed, Antigravity, Codebuff, Mux,
   Hermes and OpenClaw.
+- **Schema validated against a real install, fixture synthetic:** Cindy. Its
+  `messages.agent_meta.turnUsageDetails` records per-turn token classes, `sessions` carries the
+  session tree, and `daily_model_usage` keeps day/model aggregates after message pruning; the
+  committed fixture is synthetic because a real database carries conversation text.
 - **Schema validated against a real install, fixture synthetic:** Trae. Its `chat_turn.context`
   document, its `token_usage` fields and its project join were read out of a real macOS
   installation, but the committed fixture is built from seed scripts, because a real database is
   encrypted and carries conversation text. It needs one thing no other parser does — the SQLCipher
   key the app keeps in memory — and the cross-check between what the app's own UI counted and what
   the reader produced was done by hand, not by the suite.
-- **No harness is possible from local logs for Cursor and Qoder.** Cursor v3 reports per-message
+- **Schema validated against a real install, fixture synthetic:** Qoder. Its CLI transcript records
+  per-request `credits` rather than token counts on plan-billed rows; the reader estimates input
+  from `context_usage_ratio` and output from transcript characters, and keeps the credits as a
+  native credit bill. The committed fixture is built from synthetic records.
+- **No harness is possible from local logs for Cursor.** Cursor v3 reports per-message
   `tokenCount` as `{0,0}` (and `composerData.usageData` is empty), so a parser could only emit zeros
-  or a character estimate. Qoder transcripts carry `credits` rather than tokens; credits cannot be
-  converted to USD. Both have **quota** support instead, which uses the provider's own API.
+  or a character estimate. Cursor has **quota** support instead, which uses the provider's own API.
 - **VS Code-family paths.** `…/globalStorage` is resolved for VS Code, Insiders, Cursor, Windsurf,
   VSCodium and Trae on macOS, Linux and Windows; the Cline/Roo/Kilo readers use the same
   resolution.

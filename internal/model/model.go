@@ -30,6 +30,7 @@ const (
 	WorkBuddy     Harness = "workbuddy"
 	CodeBuddy     Harness = "codebuddy"
 	CodeBuddyCN   Harness = "codebuddy-cn"
+	Cindy         Harness = "cindy"
 	Hermes        Harness = "hermes"
 	Amp           Harness = "amp"
 	Kiro          Harness = "kiro"
@@ -42,6 +43,7 @@ const (
 	MiMoCode      Harness = "mimo-code"
 	StepCode      Harness = "step-code"
 	Trae          Harness = "trae"
+	Qoder         Harness = "qoder"
 )
 
 // DisplayName is the human label of a harness.
@@ -83,6 +85,8 @@ func (h Harness) DisplayName() string {
 		return "CodeBuddy"
 	case CodeBuddyCN:
 		return "CodeBuddy CN"
+	case Cindy:
+		return "Cindy"
 	case Hermes:
 		return "Hermes"
 	case Amp:
@@ -115,6 +119,8 @@ func (h Harness) DisplayName() string {
 		return "Step Code"
 	case Trae:
 		return "Trae"
+	case Qoder:
+		return "Qoder"
 	}
 	return string(h)
 }

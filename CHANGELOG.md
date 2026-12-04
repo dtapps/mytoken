@@ -3,36 +3,60 @@
 The section of each version is also what the app's update window shows, so
 every release needs one here (`## 0.2.1`), written for the people updating.
 
-## 0.5.10
+## 0.6.2
 
-- **修复 Windows 上首次构建后无法扫描某些工具用量的问题。** 读取 Trae 加密数据库所需的密钥现在写入数据目录里独立的 `0600` 文件，不会混进可导出、可复制的用量索引；密钥写入前会先用它打开数据库验证，错误密钥会被拒绝。
-- **项目归一化不再随用量增长而变慢。** 重建索引时统计项目路径的查询此前会对每个会话重扫全部事件，用量越大越慢；现在改为以事件表驱动的查询，重建索引和全量扫描在大数据集上明显更快。
-- **修复部分环境下全量构建失败。** 读取 Cline 任务元数据时一个变量遮蔽导致编译错误，现已修正。
-- 更新依赖与 CI 配置（Dependabot、标签同步、Windows 权限与计时测试的稳定性）。
+- **Antigravity quota now comes from the agy CLI's own `/usage` command.** 0.6.1
+  read the Gemini 5-hour and weekly windows through Cloud Code's internal quota
+  endpoint, reusing the stored OAuth login — an approach Google warns can get a
+  user's account flagged. MyToken now runs `agy -p /usage` headlessly and reads
+  the same windows from its output. The built-in slash command starts no model
+  turn and spends no quota, and MyToken never calls the internal endpoint, reads
+  the token or impersonates the Antigravity client. The Antigravity card now
+  needs the `agy` CLI and its sign-in on the same machine; a desktop-app-only
+  install no longer shows it.
 
-## 0.5.9
+## 0.6.1
 
-- **切换报告时区不会再挪动已经记录的请求时间。** 界面按你选的时区划分每天和每月，
-  而应用这个选择会改写进程的本地时区。CodeBuddy CN 的日志写的是不带时区的墙上时间，
-  之前正是按这个被改写过的时区去读——一旦你切到 UTC，早上 09:00 的请求会被存成 01:00；
-  又因为去重键不含时间戳，重新扫描也修不回来。现在日志时间一律按「应用启动时机器所在的
-  时区」解读，报告时区只决定每天、每月怎么分桶。已经被存歪的请求不会自动纠正，需要到
-  「设置 → 数据 → 重建索引」重读一遍。
-- **CodeBuddy CN 日志里不补零的时间也能解析。** 形如 `2026-11-6 9:8:7.930` 的行以前会
-  回退到文件的修改时间，请求时间因此被静默挪动几个小时。
+- **Antigravity's Gemini quota is on the dashboard.** The plan card reads the
+  Gemini 5-hour and weekly windows from Antigravity's own local language server
+  while the desktop app is running, falling back to the `agy` CLI login in the
+  macOS Keychain or the token T3 Code saved. It asks Cloud Code's own quota
+  endpoint, never refreshes or rewrites a stored login, and ignores the Claude
+  and GPT groups in the same response.
+- **MyToken installs with Homebrew.** A new cask installs the app into
+  *Applications* and links `mytoken` into Homebrew's `bin`; `brew upgrade
+  --cask mytoken` keeps it current. If the disk-image build is already there,
+  `brew install --cask --adopt mytoken` takes it over in place.
 
-## 0.5.8
+## 0.6.0
 
-This is a fork release: it ships the CodeBuddy CN reader ahead of the upstream
-pull request, which is still open.
-
-- **CodeBuddy CN（国内版）的用量有数了。** 桌面版不在本地存 token 数，而是把每次
-  请求写进纯文本日志；现在读取这些日志，显示 token、缓存命中率和该工具自己扣的
-  credit。macOS 与 Windows 的日志位置已在真实安装上核实，Linux 位置按同一套约定
-  推断、尚未实测。
-- CLI 会话（`~/.codebuddycn/projects`）也会一起读，记录格式与国际版相同。
-- `credit` 按工具自己的单位保留，不折算成人民币或美元；`hy4free`、`hy3` 这类不在
-  价格目录里的模型显示为 *unpriced*，这是预期行为。
+- **CodeBuddy CN is readable now.** The mainland desktop build journals every
+  finished request as a plain-text line instead of a token table; MyToken reads
+  those lines, splits the five token classes without double counting, and keeps
+  the app's own credit charge as a native bill. Duplicate entries written by the
+  app and its extension are collapsed, and the CLI transcripts share the
+  WorkBuddy reader.
+- **Cindy's local history is counted.** Cindy records per-message usage in a
+  SQLite database; MyToken reads it WAL included and emits one event per
+  message. Daily totals that are not itemized are backfilled as day/model rows,
+  so nothing is dropped when only a daily sum exists.
+- **Qoder sessions are read now.** Both the mainland and international CLI
+  transcript folders are read, streamed fragments are merged by message id, and
+  subagents stay under the session that spawned them. Plan-billed rows keep
+  their native credit charge; tokens are estimated from the transcript where
+  the source records credits only.
+- **T3 Code's Antigravity conversations count.** Antigravity sessions stored
+  under T3 Code's provider folders are now discovered alongside the normal ACP
+  conversations, including multiple instances.
+- **The live card no longer shows impossible output speeds.** Some providers
+  flush a whole answer at once, which made a few milliseconds look like millions
+  of tokens per second; those windows are now rejected and the bounded gap
+  estimate is used instead. A genuine 500 tok/s measurement still reads as
+  measured.
+- **macOS releases are signed and notarized.** `make dmg` signs the app with the
+  project's Developer ID certificate, notarizes it with Apple, and staples the
+  ticket; the release workflow does the same with the organization secrets.
+  Gatekeeper opens the downloaded DMG without a right-click.
 
 ## 0.5.7
 
