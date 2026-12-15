@@ -80,6 +80,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"maps"
 	"math"
 	"os"
 	"path/filepath"
@@ -438,9 +439,7 @@ func (s *session) restore(extra string) {
 	s.model = st.Model
 	s.contextWindow = st.ContextWindow
 	s.inputChars = st.InputChars
-	for id, chars := range st.Pending {
-		s.pending[id] = chars
-	}
+	maps.Copy(s.pending, st.Pending)
 }
 
 // stateJSON serializes the cursor state.

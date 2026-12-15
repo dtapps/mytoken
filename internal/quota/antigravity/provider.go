@@ -312,7 +312,7 @@ func (env cliEnvelope) reply() *summaryReply {
 func parseUsageText(text string) *summaryReply {
 	var groups []summaryGroup
 	byName := make(map[string]*summaryGroup)
-	for _, line := range strings.Split(text, "\n") {
+	for line := range strings.SplitSeq(text, "\n") {
 		fields := strings.Split(strings.TrimRight(line, "\r"), "\t")
 		if len(fields) < 4 {
 			continue

@@ -268,8 +268,8 @@ func (a *App) tokenUsageCard() {
 			if hover >= 0 {
 				b := bars[hover]
 				lines := []string{tokenBarLabel(b, everyYear) + " · " + fmtTokens(count(b.tokens))}
-				for i := len(tokenBarKinds) - 1; i >= 0; i-- {
-					lines = append(lines, tr(tokenBarKinds[i].key)+"  "+fmtTokens(tokenBarKinds[i].of(b.tokens)))
+				for _, tokenBarKind := range slices.Backward(tokenBarKinds) {
+					lines = append(lines, tr(tokenBarKind.key)+"  "+fmtTokens(tokenBarKind.of(b.tokens)))
 				}
 				x := plot.X + slot*float32(hover) + slot/2
 				tooltip(p, x, r.Y+8, r, lines, 1)
