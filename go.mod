@@ -3,7 +3,7 @@ module github.com/nerv-base/mytoken
 go 1.27.3
 
 require (
-	github.com/egoist/mygo v1.0.0-beta.14
+	github.com/egoist/mygo v1.0.0-beta.16
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/klauspost/compress v1.21.0
 	github.com/pelletier/go-toml/v2 v2.4.3
@@ -25,7 +25,6 @@ require (
 	go.digitalxero.dev/rpm v0.3.4 // indirect
 	golang.org/x/crypto v0.57.0 // indirect
 	golang.org/x/image v0.46.0 // indirect
-	golang.org/x/net v0.59.0 // indirect
 	golang.org/x/text v0.43.0 // indirect
 	modernc.org/libc v1.80.1 // indirect
 	modernc.org/mathutil v1.7.1 // indirect
